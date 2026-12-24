@@ -66,6 +66,7 @@ namespace InzoneDeck.Deck
             ["guide"] = Switch(Feature.VoiceGuide, "VOICE GUIDE", "guide", h => h.VoiceGuide, (l, on, done) => l.SetVoiceGuide(on, done)),
             ["calls"] = Switch(Feature.CallSwitching, "CALL SWITCH", "calls", h => h.CallSwitching, (l, on, done) => l.SetCallSwitching(on, done)),
             ["battery"] = Battery(),
+            ["hub"] = Hub(),
         };
 
         public static IEnumerable<string> Names => All.Keys;
@@ -276,8 +277,8 @@ namespace InzoneDeck.Deck
             {
                 NeedHeadset(r, Feature.NoiseControl, r.View.Headset.NoiseMode);
                 int wanted = NoiseMode(r);
-                // Noise Cancelling, then Ambient Sound, then off.
-                if (wanted < 0) wanted = r.View.Headset.NoiseMode == 1 ? 2 : r.View.Headset.NoiseMode == 2 ? 0 : 1;
+                // The toggle leaves OFF out. Pressed while both are off, it starts with Noise Cancelling.
+                if (wanted < 0) wanted = r.View.Headset.NoiseMode == 1 ? 2 : 1;
                 Sent(r.Link.SetAmbientSound(wanted, null, null, r.Done));
             },
         };
@@ -368,22 +369,24 @@ namespace InzoneDeck.Deck
             Draw = r =>
             {
                 bool buds = r.View.Model.Has(Feature.Earbuds);
-                var mode = buds ? r.Mode("lowest") : "headset";
-                string icon = mode == "lowest" ? "battery" : "battery-" + mode;
-                string label = mode == "headset" || mode == "lowest" ? "BATTERY" : mode.ToUpperInvariant();
+                var mode = buds ? r.Mode("left") : "headset";
+                // Keys made with version 0.1 can still ask for the lower of the two.
+                if (mode == "lowest") mode = "left";
+                string icon = "battery-" + mode;
+                string label = mode == "headset" ? "BATTERY" : mode.ToUpperInvariant();
                 int? level;
                 if (r.View.Connection == Connection.Bluetooth)
                 {
-                    // Windows only gives one level for the whole headset.
-                    if (mode != "headset" && mode != "lowest") return Unavailable(icon, label, "USB only");
+                    // Windows only gives one level for the whole headset, so the key does not name a side.
+                    if (mode == "case") return Unavailable(icon, label, "USB only");
+                    label = "BATTERY";
                     level = r.View.BluetoothBattery;
                     if (level == null) return Unavailable(icon, label, "Unknown");
                 }
                 else
                 {
                     var h = r.View.Headset;
-                    level = mode == "right" ? h.BatteryRight : mode == "case" ? h.BatteryCase
-                        : mode == "lowest" ? Lowest(h.BatteryLeft, h.BatteryRight) : h.BatteryLeft;
+                    level = mode == "right" ? h.BatteryRight : mode == "case" ? h.BatteryCase : h.BatteryLeft;
                     if (NoHeadset(r, Feature.Battery, level, icon, label, out var face)) return face;
                 }
                 return new KeyFace { Icon = icon, Label = label, Value = level + "%", Gauge = level };
@@ -391,7 +394,15 @@ namespace InzoneDeck.Deck
             Press = r => r.Link?.Refresh(),
         };
 
-        static int? Lowest(int? a, int? b) => a == null ? b : b == null ? a : Math.Min(a.Value, b.Value);
+        // ---- INZONE Hub itself -----------------------------------------------------------------
+
+        static KeyAction Hub() => new KeyAction
+        {
+            Draw = r => r.Devices.HubRestarting ? Choice("hub-refresh", "INZONE HUB", "WAIT", false)
+                : r.Devices.HubRunning ? Shown("hub-refresh", "INZONE HUB", "REFRESH")
+                : Choice("hub-refresh", "INZONE HUB", "CLOSED", false),
+            Press = r => r.Devices.RestartHub(r.Done),
+        };
 
         // ---- Shared ----------------------------------------------------------------------------
 

@@ -1,27 +1,174 @@
 # INZONE Hub Controls for Stream Deck
 
-An unofficial Stream Deck plugin for Sony INZONE headphones on Windows. 15 actions cover the Sound
-Profile, Volume, Spatial Sound, Microphone, Noise Cancelling and Device Settings sections of INZONE
-Hub, plus the batteries.
+A Stream Deck plugin for Sony INZONE headphones. It puts the settings of INZONE Hub on Stream Deck keys
+and shows their current values.
 
-## Where each setting lives
+<p align="center"><img src="docs/keys.png" width="820" alt="Example keys: sound profile, equalizer, volume, balance, noise cancelling, spatial sound, microphone and battery"></p>
 
-| Settings | Place | Code |
+- [Compatibility](#compatibility)
+- [Installation](#installation)
+- [Actions](#actions)
+- [Key messages](#key-messages)
+- [Known limitations](#known-limitations)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
+
+## Compatibility
+
+### Software
+
+| | Tested version | Minimum version |
 |---|---|---|
-| Master volume, game/chat balance, noise cancelling, ambient level, voice focus, power off, voice guide, call switching, battery | In the headset, over the USB transceiver | `src/Protocol`, `src/Win/HidTransport.cs`, `src/Win/SerialTransport.cs` |
-| Sound Profile, equalizer, dynamic range, spatial sound, auto gain | `%APPDATA%\Sony\INZONE Hub\SoundProfile.json` and `APO\{device}.yaml`, which Sony's audio driver reads | `src/Hub` |
-| Microphone volume | Windows' own recording volume | `src/Win/CoreAudio.cs` |
+| Stream Deck | 8.0.0 | 6.6 |
+| INZONE Hub | 1.0.21.0 | Not known |
+| Windows | 11 | 10, with .NET Framework 4.8 |
 
-Before the plugin first changes one of INZONE Hub's files, it keeps a copy in `%LOCALAPPDATA%\InzoneDeck\Backup`.
+Versions other than the tested ones have not been tried. macOS is not supported.
 
-The packet format is described in the public notes of the OpenInzone and inzone-linux projects. No code
-was taken from either.
+INZONE Hub must be installed and must have been opened once with the headset connected. It does not need
+to be running for the keys to work.
 
-## Building and testing
+### Headsets
 
-    ./build.sh                                   # makes dist/com.inzonedeck.hub.streamDeckPlugin
-    dotnet test tests                            # packets, sound files, key pictures
-    dotnet build src -p:Simulator=true           # then, with mono and the npm package "ws":
-    NODE_PATH=<node_modules> node sim/run.mjs    # the whole plugin against a pretend Stream Deck and headset
+| Headset | Connection | Status | Available settings |
+|---|---|---|---|
+| INZONE Buds | USB transceiver | Tested | All |
+| INZONE H9 II | USB transceiver | Untested | All except Call Connection Switching |
+| INZONE H9 | USB transceiver | Untested | All except Voice Guide and Call Connection Switching |
+| INZONE H7 | USB transceiver | Untested | Sound, volume, balance, microphone, Automatic Power Off, battery |
+| INZONE H5 | USB transceiver | Untested | Sound, volume, balance, microphone, Automatic Power Off, battery |
+| INZONE H3, H6 Air, E9 | USB cable | Untested | Sound and microphone |
 
-Edit icons in `design/build.py`, and the action list in `design/manifest.py`.
+"Sound" means Sound Profile, Equalizer, Dynamic Range Control and Spatial Sound. Untested headsets are
+supported from published protocol information and have not been confirmed on real hardware.
+
+The H9 and H7 can only be controlled while INZONE Hub is closed, because their transceiver accepts one
+program at a time.
+
+### Bluetooth
+
+Over Bluetooth, only Master Volume, Microphone Volume and a single overall battery level are available.
+The other settings need the USB transceiver, as they do in INZONE Hub.
+
+## Installation
+
+1. Double-click `com.inzonedeck.hub.streamDeckPlugin` and confirm the installation in Stream Deck.
+2. Connect the headset through its USB transceiver or cable.
+3. Drag an action from **INZONE Hub Controls** onto a key.
+4. Choose the headset and what the key does in the settings below the keys.
+
+To update, double-click the newer file. Existing keys and their settings are kept.
+
+## Actions
+
+Each key has its own headset setting. Keys that change a value in steps repeat while held.
+
+### Sound
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/profile.svg" width="56" alt=""> | **Sound Profile** | Selects one Sound Profile, or moves to the next one on each press. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/equalizer.svg" width="56" alt=""> | **Equalizer** | Selects a preset (Flat, FPS-1, FPS-2, FPS-3, RPG/Adventure, Bass Boost, Music/Video or Custom), or moves to the next one on each press. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/drc.svg" width="56" alt=""> | **Dynamic Range Control** | Cycles through High, Low and OFF, or sets one of them. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/spatial.svg" width="56" alt=""> | **Spatial Sound** | Toggles Spatial Sound, or always turns it on or off. |
+
+### Volume
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/volume.svg" width="56" alt=""> | **Master Volume** | Raises or lowers the headset volume by a chosen step, or only shows the level. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/balance.svg" width="56" alt=""> | **Game/Chat Balance** | Moves the balance towards game or chat by a chosen step, returns it to the center, or only shows it. |
+
+### Microphone
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/micvolume.svg" width="56" alt=""> | **Microphone Volume** | Raises or lowers the microphone volume by a chosen step, or only shows the level. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/autogain.svg" width="56" alt=""> | **Auto Gain Control** | Toggles Auto Gain Control, or always turns it on or off. |
+
+### Noise Cancelling
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/noise.svg" width="56" alt=""> | **Noise Cancelling / Ambient Sound** | Switches between Noise Cancelling and Ambient Sound, or sets Noise Cancelling, Ambient Sound or OFF. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/ambientlevel.svg" width="56" alt=""> | **Ambient Sound Level** | Raises or lowers the level by a chosen step, or only shows it. Can switch to Ambient Sound at the same time. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/focus.svg" width="56" alt=""> | **Focus on Voice** | Toggles Focus on Voice, or always turns it on or off. Can switch to Ambient Sound at the same time. |
+
+### Device settings
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/poweroff.svg" width="56" alt=""> | **Automatic Power Off** | Toggles Automatic Power Off, or always turns it on or off. The delay can be chosen on headsets that offer several. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/guide.svg" width="56" alt=""> | **Notification & Voice Guide** | Toggles notification sounds and voice guidance, or always turns them on or off. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/calls.svg" width="56" alt=""> | **Call Connection Switching** | Toggles automatic connection switching for outgoing and incoming calls, or always turns it on or off. |
+
+### Status and tools
+
+| | Action | What the key does |
+|---|---|---|
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press to read it again. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/hub.svg" width="56" alt=""> | **Refresh INZONE Hub** | Restarts INZONE Hub so that its window shows changes made from Stream Deck. Starts it if it is closed. |
+
+### Text on the keys
+
+By default a key shows its name above the icon and its value below it. Either can be hidden in the key's
+settings. A title entered in Stream Deck replaces the text in the same position.
+
+## Key messages
+
+| Message | Meaning |
+|---|---|
+| USB only | The headset is on Bluetooth, where this setting is not available. |
+| Headset off | The transceiver is connected, but the headset does not respond. |
+| Unplugged | The headset was not found. |
+| Open Hub once | INZONE Hub has no sound file for this headset yet. Open INZONE Hub with the headset connected. |
+| Close Hub | INZONE Hub is using the transceiver (H9 and H7 only). |
+| Not on ... | This headset does not have the setting. |
+| No reading | The headset did not report a value. |
+| Yellow warning triangle | The key press had no effect. |
+
+## Known limitations
+
+- **INZONE Hub does not show changes made from Stream Deck until it restarts.** It reads its settings when
+  it starts. Use the Refresh INZONE Hub action, or quit it from the notification area and open it again.
+  Do not restart it during a firmware update.
+- INZONE Hub may restore its earlier sound settings if the headset reconnects while it is running with
+  outdated values.
+- The charging case level is only updated when the headset reports it, so it can be out of date.
+
+## Troubleshooting
+
+Open the settings of any key, expand **Something not working?** and select **Open diagnostic report**. The
+report lists the detected headsets, their settings and recent errors. It contains no serial numbers.
+
+Before the plugin first changes an INZONE Hub file, it saves a copy in `%LOCALAPPDATA%\InzoneDeck\Backup`.
+
+## Development
+
+The plugin is a C# program for .NET Framework 4.8 with an HTML settings panel.
+
+| Settings | Stored in | Code |
+|---|---|---|
+| Volume, balance, noise cancelling, ambient sound, power off, voice guide, call switching, battery | The headset, over USB | `src/Protocol`, `src/Win/HidTransport.cs`, `src/Win/SerialTransport.cs` |
+| Sound Profile, Equalizer, Dynamic Range Control, Spatial Sound, Auto Gain Control | `%APPDATA%\Sony\INZONE Hub`, read by Sony's audio driver | `src/Hub` |
+| Microphone volume | Windows | `src/Win/CoreAudio.cs` |
+
+Building needs the .NET SDK, Python with Pillow, Google Chrome and the npm package `@elgato/cli`.
+
+```sh
+./build.sh                                   # creates dist/com.inzonedeck.hub.streamDeckPlugin
+dotnet test tests                            # unit tests
+dotnet build src -p:Simulator=true           # simulator build, for the next command
+NODE_PATH=<node_modules> node sim/run.mjs    # end-to-end test; needs mono and the npm package ws
+```
+
+Icons are generated by `design/build.py` and the action list by `design/manifest.py`.
+
+The packet format is described in the public notes of the
+[OpenInzone](https://github.com/penguinwokrs/openinzone) and
+[inzone-linux](https://github.com/TomoriLab/inzone-linux) projects. This plugin contains no code from them.
+
+## Disclaimer
+
+This is an unofficial project. It is not affiliated with, endorsed by or supported by Sony or Elgato.
+INZONE is a trademark of Sony Group Corporation. Stream Deck is a trademark of Elgato.

@@ -46,6 +46,7 @@ namespace InzoneDeck.Devices
         IList<AudioEndpoint> endpoints = new List<AudioEndpoint>();
         volatile bool disposed;
         bool scanRequested = true, hubRunning;
+        volatile int restarting;
         /// <summary>The trouble each part last had. The same trouble repeats every second and is logged once.</summary>
         readonly ConcurrentDictionary<string, string> troubles = new ConcurrentDictionary<string, string>();
 
@@ -58,6 +59,30 @@ namespace InzoneDeck.Devices
         }
 
         public bool HubRunning => hubRunning;
+        public bool HubRestarting => restarting != 0;
+
+        /// <summary>
+        /// INZONE Hub reads its settings when it starts and has no way to be told of changes, so a restart
+        /// is what makes its window catch up. Runs on its own thread, because closing can take seconds.
+        /// </summary>
+        public void RestartHub(Action<bool> done)
+        {
+            if (Interlocked.Exchange(ref restarting, 1) != 0) return;
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                bool ok = false;
+                try
+                {
+                    platform.RestartHub();
+                    ok = true;
+                    Log.Info("INZONE Hub started again");
+                }
+                catch (Exception ex) { Log.Error("Restarting INZONE Hub", ex); }
+                restarting = 0;
+                Rescan();
+                done(ok);
+            });
+        }
 
         public void Start() => new Thread(Run) { IsBackground = true, Name = "Devices" }.Start();
 

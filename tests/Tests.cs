@@ -132,6 +132,7 @@ public sealed class HubSoundTests : IDisposable, IPlatform
     public void SetVolume(string id, int percent) { }
     public int? BluetoothBattery(Model model) => null;
     public bool IsHubRunning() => false;
+    public void RestartHub() { }
     public string SelectedProfileId { get; set; }
     public bool IsEarTipSoundConfigured() => true;
 

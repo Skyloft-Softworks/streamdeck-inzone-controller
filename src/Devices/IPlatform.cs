@@ -43,6 +43,8 @@ namespace InzoneDeck.Devices
         int? BluetoothBattery(Model model);
 
         bool IsHubRunning();
+        /// <summary>Closes INZONE Hub if it is running and starts it again. Throws if it will not close.</summary>
+        void RestartHub();
         string SelectedProfileId { get; set; }
         bool IsEarTipSoundConfigured();
     }

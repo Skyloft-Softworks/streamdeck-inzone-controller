@@ -12,20 +12,21 @@ ACTIONS = [
     ("spatial", "Spatial Sound", "Turn Spatial Sound on or off."),
     ("micvolume", "Microphone Volume", "Turn the microphone up or down and see the level."),
     ("autogain", "Auto Gain Control", "Turn the microphone's Auto Gain Control on or off."),
-    ("noise", "Noise Cancelling / Ambient Sound", "Switch between Noise Cancelling, Ambient Sound and OFF, or select one of them."),
+    ("noise", "Noise Cancelling / Ambient Sound", "Switch between Noise Cancelling and Ambient Sound, or select one of them or OFF."),
     ("ambientlevel", "Ambient Sound Level", "Turn the Ambient Sound level up or down and see it."),
     ("focus", "Focus on Voice", "Turn Focus on Voice on or off."),
     ("poweroff", "Automatic Power Off", "Turn Automatic Power Off on or off."),
     ("guide", "Notification & Voice Guide", "Turn the notification sounds and the voice guide on or off."),
     ("calls", "Call Connection Switching", "Turn automatic connection switching for outgoing and incoming calls on or off."),
     ("battery", "Battery", "See the battery of the left earbud, right earbud, charging case or headset."),
+    ("hub", "Refresh INZONE Hub", "Restart INZONE Hub, so that its window shows the changes made from Stream Deck."),
 ]
 
 manifest = {
     "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
     "UUID": ID,
     "Name": "INZONE Hub Controls",
-    "Version": "0.1.0.0",
+    "Version": "0.2.0.0",
     "Author": "Mickey",
     "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
     "Category": "INZONE Hub Controls",

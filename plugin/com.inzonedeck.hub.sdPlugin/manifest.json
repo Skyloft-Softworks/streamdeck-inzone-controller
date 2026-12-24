@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.inzonedeck.hub",
   "Name": "INZONE Hub Controls",
-  "Version": "0.1.0.0",
+  "Version": "0.2.0.0",
   "Author": "Mickey",
   "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
   "Category": "INZONE Hub Controls",
@@ -168,7 +168,7 @@
     {
       "UUID": "com.inzonedeck.hub.noise",
       "Name": "Noise Cancelling / Ambient Sound",
-      "Tooltip": "Switch between Noise Cancelling, Ambient Sound and OFF, or select one of them.",
+      "Tooltip": "Switch between Noise Cancelling and Ambient Sound, or select one of them or OFF.",
       "Icon": "images/actions/noise",
       "Controllers": [
         "Keypad"
@@ -286,6 +286,24 @@
       "States": [
         {
           "Image": "images/keys/battery",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.hub",
+      "Name": "Refresh INZONE Hub",
+      "Tooltip": "Restart INZONE Hub, so that its window shows the changes made from Stream Deck.",
+      "Icon": "images/actions/hub",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/hub",
           "TitleAlignment": "bottom",
           "FontSize": 12
         }

@@ -116,6 +116,7 @@ GLYPHS = {
     "battery-right": bud(True),
     "battery-case": box(6, 16, 52, 36, 13) + line("M6 31H25M39 31H58") + bar(25, 27, 14, 8, 4, "accent"),
     "battery": box(5, 18, 48, 28, 7) + bar(57, 26, 4, 12, 2) + bar(11, 24, 24, 16, 3, "accent"),
+    "hub-refresh": box(5, 9, 54, 46, 7) + line("M5 20H59", w=3) + arc(32, 37.5, 10, -20, 250) + fill("M34 24L45 26L38 36Z", "accent"),
     "battery-headset": PHONES + bar(27, 38, 10, 16, 2.5, "accent"),
 }
 # The action list shows one small white icon for each action.
@@ -124,6 +125,7 @@ ACTIONS = {
     "spatial": "spatial-on", "micvolume": "mic", "autogain": "autogain-on", "noise": "noise-cancelling",
     "ambientlevel": "ambient-level", "focus": "focus-on", "poweroff": "poweroff-on", "guide": "guide-on",
     "calls": "calls-on", "battery": "battery",
+    "hub": "hub-refresh",
 }
 
 def paint(body, main, accent): return body.replace("{main}", main).replace("{accent}", accent)

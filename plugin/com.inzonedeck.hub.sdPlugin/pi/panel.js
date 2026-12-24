@@ -34,7 +34,7 @@ const ACTIONS = {
     fields: [{ setting: "step", label: "Step", fallback: "5", options: () => [["1", "1%"], ["2", "2%"], ["5", "5%"], ["10", "10%"], ["20", "20%"]], when: (s) => s.mode !== "show" }],
   },
   autogain: { modes: TOGGLE },
-  noise: { needs: FEATURE.noise, modes: [["cycle", "Switch Noise Cancelling / Ambient Sound / OFF"], ["nc", "Noise Cancelling"], ["ambient", "Ambient Sound"], ["off", "OFF"]] },
+  noise: { needs: FEATURE.noise, modes: [["cycle", "Switch Noise Cancelling / Ambient Sound"], ["nc", "Noise Cancelling"], ["ambient", "Ambient Sound"], ["off", "OFF"]] },
   ambientlevel: {
     needs: FEATURE.noise, modes: steps("Ambient Sound"),
     fields: [
@@ -56,10 +56,14 @@ const ACTIONS = {
   battery: {
     needs: FEATURE.battery,
     modes: () => (device().features & FEATURE.earbuds
-      ? [["lowest", "Lower of left and right"], ["left", "Left earbud"], ["right", "Right earbud"], ["case", "Charging case"]]
+      ? [["left", "Left earbud"], ["right", "Right earbud"], ["case", "Charging case"]]
       : [["headset", "Headset"]]),
     modeLabel: "Show",
     hint: "The headset reports the charging case when an earbud is put in or taken out. Press the key to read again.",
+  },
+  hub: {
+    app: true,
+    hint: "INZONE Hub only reads its settings when it starts. This key closes and reopens it, so that its window shows changes made from Stream Deck. Do not press it during a firmware update.",
   },
 };
 
@@ -126,9 +130,9 @@ function render() {
   const focused = document.activeElement && document.activeElement.id;
   if (!info.devices.some((d) => d.key === settings.device)) save("device", info.preferred);
   const modes = typeof action.modes === "function" ? action.modes() : action.modes;
-  settle("mode", modes);
+  if (modes) settle("mode", modes);
 
-  const rows = [
+  const rows = action.app ? [] : [
     select("device", "Headset", info.devices.map((d) => [d.key, d.ready ? `${d.name} (connected)` : d.name]), settings.device),
     select("mode", action.modeLabel || "This key", modes, settings.mode),
   ];
@@ -148,6 +152,7 @@ function render() {
 
   const missing = action.needs && !(device().features & action.needs);
   const status = document.getElementById("status");
+  status.hidden = Boolean(action.app);
   status.textContent = missing ? `${device().name} does not have this setting.` : device().status;
   status.className = device().ready && !missing ? "ready" : "";
   for (const box of document.querySelectorAll("[data-setting]")) box.checked = settings[box.dataset.setting] ?? true;
