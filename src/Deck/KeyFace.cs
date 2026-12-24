@@ -24,6 +24,8 @@ namespace InzoneDeck.Deck
         public string Icon;
         public string Label;
         public string Value;
+        /// <summary>Smaller text behind the value, on the same line.</summary>
+        public string Note;
         public Look Look;
         /// <summary>Draws a battery ring around a smaller icon, 0 to 100.</summary>
         public int? Gauge;
@@ -55,7 +57,7 @@ namespace InzoneDeck.Deck
             }
             svg.Append($"<g transform=\"{placed}\">").Append(Glyph(Icon).Replace("{main}", main).Replace("{accent}", accent)).Append("</g>");
             if (!HideLabel) AppendText(svg, Label, 27, 19, Look == Look.Unavailable ? Grey : Soft);
-            if (!HideValue) AppendText(svg, Value, 133, Look == Look.Unavailable ? 19 : 25, Look == Look.Unavailable || Look == Look.Off ? Grey : White);
+            if (!HideValue) AppendText(svg, Value, 133, Look == Look.Unavailable ? 19 : 25, Look == Look.Unavailable ? Grey : Note != null ? Soft : Look == Look.Off ? Grey : White, Note);
             return svg.Append("</svg>").ToString();
         }
 
@@ -74,14 +76,18 @@ namespace InzoneDeck.Deck
             }
         }
 
-        static void AppendText(StringBuilder svg, string text, int baseline, int size, string colour)
+        static void AppendText(StringBuilder svg, string text, int baseline, int size, string colour, string note = null)
         {
             if (string.IsNullOrEmpty(text)) return;
             if (text.Length > 16) text = text.Substring(0, 15).TrimEnd() + "\u2026";
             // Bold capitals are about two thirds as wide as they are tall.
-            double fitted = Math.Min(size, 134 / (0.66 * text.Length));
-            svg.Append(F($"<text x=\"72\" y=\"{baseline}\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial, sans-serif\" font-weight=\"bold\" font-size=\"{fitted:F1}\" fill=\"{colour}\">"))
-               .Append(SecurityElement.Escape(text)).Append("</text>");
+            double width = 0.66 * text.Length * size, noteSize = 0.8 * size;
+            if (note != null) width += 0.58 * (note.Length + 1) * noteSize;
+            double fit = Math.Min(1, 134 / width), fitted = size * fit;
+            svg.Append(F($"<text xml:space=\"preserve\" x=\"72\" y=\"{baseline}\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial, sans-serif\" font-weight=\"bold\" font-size=\"{fitted:F1}\" fill=\"{colour}\">"))
+               .Append(SecurityElement.Escape(text));
+            if (note != null) svg.Append(F($"<tspan font-size=\"{noteSize * fit:F1}\"> ")).Append(SecurityElement.Escape(note)).Append("</tspan>");
+            svg.Append("</text>");
         }
 
         static string F(FormattableString s) => s.ToString(CultureInfo.InvariantCulture);

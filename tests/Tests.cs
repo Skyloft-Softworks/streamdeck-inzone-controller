@@ -210,7 +210,7 @@ public class BatteryMemoryTests
     static readonly DateTime Now = new DateTime(2026, 1, 2, 12, 0, 0, DateTimeKind.Utc);
 
     [Theory]
-    [InlineData(0, "1M AGO"), InlineData(-5, "1M AGO"), InlineData(59, "59M AGO"), InlineData(60, "1H AGO"), InlineData(1439, "23H AGO"), InlineData(4400, "3D AGO")]
+    [InlineData(0, "1m ago"), InlineData(-5, "1m ago"), InlineData(59, "59m ago"), InlineData(60, "1h ago"), InlineData(1439, "23h ago"), InlineData(4400, "3d ago")]
     public void Ages_are_short(int minutes, string text) =>
         Assert.Equal(text, new BatteryReading { At = Now.AddMinutes(-minutes) }.Age(Now));
 

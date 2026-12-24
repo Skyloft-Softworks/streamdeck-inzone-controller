@@ -58,6 +58,7 @@ program at a time.
 ### Bluetooth
 
 Over Bluetooth, only Master Volume, Microphone Volume and a single overall battery level are available.
+On INZONE Buds, the left and right earbud keys then both show that level.
 The other settings need the USB transceiver, as they do in INZONE Hub.
 
 ## Installation
@@ -132,7 +133,7 @@ settings. A title entered in Stream Deck replaces the text in the same position.
 |---|---|
 | USB only | The headset is on Bluetooth, where this setting is not available. |
 | Headset off | The transceiver is connected, but the headset does not respond. |
-| 5M AGO, 2H AGO, 3D AGO | A Battery key shows the last known level, read that many minutes, hours or days ago. |
+| (5m ago), (2h ago), (3d ago) | A Battery key shows the last known level, read that many minutes, hours or days ago. |
 | Unplugged | The headset was not found. |
 | Open Hub once | INZONE Hub has no sound file for this headset yet. Open INZONE Hub with the headset connected. |
 | Close Hub | INZONE Hub is using the transceiver (H9 and H7 only). |
@@ -145,7 +146,7 @@ settings. A title entered in Stream Deck replaces the text in the same position.
 Pressing a Battery key fetches the current level. If the headset does not answer, the key shows a warning
 triangle and then the last known level.
 
-For example, `LEFT 2H AGO` and a dimmed `62%` mean that the left earbud was at 62% when it was last
+For example, a dimmed `62% (2h ago)` on the `LEFT BUD` key means that the left earbud was at 62% when it was last
 connected, two hours ago. The real level may be different by now: earbuds charge while they are in the
 case, and charging them drains the case.
 

@@ -14,8 +14,8 @@ namespace InzoneDeck.Devices
         public string Age(DateTime now)
         {
             var age = now - At;
-            if (age.TotalHours < 1) return Math.Max(1, (int)age.TotalMinutes) + "M AGO";
-            return age.TotalDays < 1 ? (int)age.TotalHours + "H AGO" : (int)age.TotalDays + "D AGO";
+            if (age.TotalHours < 1) return Math.Max(1, (int)age.TotalMinutes) + "m ago";
+            return age.TotalDays < 1 ? (int)age.TotalHours + "h ago" : (int)age.TotalDays + "d ago";
         }
     }
 

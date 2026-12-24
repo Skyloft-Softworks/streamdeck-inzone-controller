@@ -372,14 +372,13 @@ namespace InzoneDeck.Deck
                 // Keys made with version 0.1 can still ask for the lower of the two.
                 if (mode == "lowest") mode = "left";
                 string icon = "battery-" + mode;
-                string label = mode == "headset" ? "BATTERY" : mode.ToUpperInvariant();
+                string label = mode == "left" ? "LEFT BUD" : mode == "right" ? "RIGHT BUD" : mode == "case" ? "CASE" : "BATTERY";
                 int? level;
                 KeyFace face;
                 if (r.View.Connection == Connection.Bluetooth)
                 {
-                    // Windows only gives one level for the whole headset, so the key does not name a side.
+                    // Windows only gives one level for the whole headset, so both earbud keys show the same.
                     if (mode == "case") return LastKnown(r, mode, icon, label) ?? Unavailable(icon, label, "USB only");
-                    label = "BATTERY";
                     level = r.View.BluetoothBattery;
                     if (level == null) return Unavailable(icon, label, "Unknown");
                 }
@@ -409,7 +408,7 @@ namespace InzoneDeck.Deck
         {
             var last = r.View.Model.Has(Feature.Battery) ? r.Devices.LastBattery(r.View.Model, part) : null;
             if (last == null) return null;
-            return new KeyFace { Icon = icon, Label = label + " " + last.Age(DateTime.UtcNow), Value = last.Percent + "%", Gauge = last.Percent, Look = Look.Off };
+            return new KeyFace { Icon = icon, Label = label, Value = last.Percent + "%", Note = $"({last.Age(DateTime.UtcNow)})", Gauge = last.Percent, Look = Look.Off };
         }
 
         // ---- Shared ----------------------------------------------------------------------------
