@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<!-- The plugin and store icon: earbuds on a key, with the battery level around the edge. design/build.py makes the PNG files. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3420DC" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#6A12C4" stop-opacity="1"/>
+      <stop offset="1" stop-color="#B004A8" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="hi" gradientUnits="userSpaceOnUse" cx="130" cy="40" r="330">
+      <stop offset="0" stop-color="#8E8BFF" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8E8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lo" gradientUnits="userSpaceOnUse" cx="470" cy="500" r="260">
+      <stop offset="0" stop-color="#FF4FD8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1="0" y1="70" x2="0" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#251B45" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#120D24" stop-opacity="1"/>
+      <stop offset="1" stop-color="#0A0714" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="70" x2="0" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.35" stop-color="#B9A6FF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF6BE0" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="level" x1="150" y1="90" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#EDE6FF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#D9A8FF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="70" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="-40" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#CFCBEC" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#C6BEE8" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="0" y1="-30" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8C7BFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#C22BE0" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="s" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#12033F" flood-opacity="0.6"/>
+    </filter>
+    <filter id="s2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="key">
+      <rect x="76" y="70" width="360" height="360" rx="88" fill="#fff"/>
+    </clipPath>
+    <clipPath id="full">
+      <path d="M329.2 -60H900V572H-125.8Z"/>
+    </clipPath>
+    <mask id="rest" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M305.2 -60H900V572H-149.8Z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#hi)"/>
+  <rect width="512" height="512" fill="url(#lo)"/>
+  <g filter="url(#s)">
+    <rect x="76" y="84" width="360" height="360" rx="88" fill="#05030C"/>
+    <rect x="76" y="70" width="360" height="360" rx="88" fill="url(#face)"/>
+  </g>
+  <g clip-path="url(#key)">
+    <path d="M457.2 -60H-400V572H2.2Z" fill="url(#sheen)"/>
+  </g>
+  <rect x="78" y="72" width="356" height="356" rx="86" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <g mask="url(#rest)">
+    <rect x="119.0" y="113.0" width="274" height="274" rx="51.0" fill="none" stroke="#4B3F78" stroke-width="26"/>
+  </g>
+  <g filter="url(#glow)" opacity=".55">
+    <g clip-path="url(#full)">
+      <rect x="119.0" y="113.0" width="274" height="274" rx="51.0" fill="none" stroke="#B14DFF" stroke-width="26"/>
+    </g>
+  </g>
+  <g clip-path="url(#full)">
+    <rect x="119.0" y="113.0" width="274" height="274" rx="51.0" fill="none" stroke="url(#level)" stroke-width="26"/>
+  </g>
+  <g filter="url(#s2)">
+    <g transform="translate(186 224) scale(.96)">
+      <ellipse cx="46" cy="-4" rx="19" ry="27" transform="rotate(-14 46 -4)" fill="url(#tip)"/>
+      <path d="M-14 0V86" fill="none" stroke="url(#stem)" stroke-width="38" stroke-linecap="round"/>
+      <circle cx="2" r="38" fill="url(#head)"/>
+      <rect x="-33" y="-20" width="38" height="60" rx="19" fill="url(#stem)"/>
+      <path d="M-14 64V86" fill="none" stroke="#9A4DFF" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(326 224) scale(-.96 .96)">
+      <ellipse cx="46" cy="-4" rx="19" ry="27" transform="rotate(-14 46 -4)" fill="url(#tip)"/>
+      <path d="M-14 0V86" fill="none" stroke="url(#stem)" stroke-width="38" stroke-linecap="round"/>
+      <circle cx="2" r="38" fill="url(#head)"/>
+      <rect x="-33" y="-20" width="38" height="60" rx="19" fill="url(#stem)"/>
+      <path d="M-14 64V86" fill="none" stroke="#9A4DFF" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

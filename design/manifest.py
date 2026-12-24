@@ -25,7 +25,7 @@ manifest = {
     "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
     "UUID": ID,
     "Name": "INZONE Hub Controls",
-    "Version": "0.3.1.0",
+    "Version": "0.3.2.0",
     "Author": "Mickey",
     "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
     "Category": "INZONE Hub Controls",
