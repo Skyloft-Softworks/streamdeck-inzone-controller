@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using InzoneDeck.Hub;
 using InzoneDeck.Protocol;
 
@@ -26,11 +27,15 @@ namespace InzoneDeck.Devices
         public int? MicVolume;
         public int? BluetoothBattery;
         public string ProfileId, ProfileName;
+        /// <summary>A key was pressed to read the battery and the answer is on its way.</summary>
+        public bool ReadingBattery;
     }
 
     /// <summary>Finds the headsets, keeps their state fresh and passes changes on to the right place.</summary>
     public sealed class DeviceManager : IDisposable
     {
+        /// <summary>Long enough to see that the key did something, even when the level turns out the same.</summary>
+        const int ShowReadingMs = 600;
         const int PollMs = 1000, ScanEveryPolls = 3, BluetoothEveryPolls = 60;
 
         readonly IPlatform platform;
@@ -42,6 +47,7 @@ namespace InzoneDeck.Devices
         readonly Dictionary<string, DateTime> retryAfter = new Dictionary<string, DateTime>();
         readonly Dictionary<string, DeviceView> pcSide = new Dictionary<string, DeviceView>();
         readonly AutoResetEvent wake = new AutoResetEvent(false);
+        readonly ConcurrentDictionary<string, bool> readingBattery = new ConcurrentDictionary<string, bool>();
         IList<Dongle> dongles = new List<Dongle>();
         IList<AudioEndpoint> endpoints = new List<AudioEndpoint>();
         volatile bool disposed;
@@ -225,7 +231,7 @@ namespace InzoneDeck.Devices
             lock (gate)
             {
                 pcSide.TryGetValue(model.Key, out var known);
-                var view = new DeviceView { Model = model };
+                var view = new DeviceView { Model = model, ReadingBattery = readingBattery.ContainsKey(model.Key) };
                 if (known != null)
                 {
                     view.Connection = known.Connection;
@@ -260,6 +266,35 @@ namespace InzoneDeck.Devices
         }
 
         public HeadsetLink Link(Model model) => LinkOf(model);
+
+        /// <summary>Fetches the battery level now, from the headset or, over Bluetooth, from Windows.</summary>
+        public void ReadBattery(DeviceView v, Action<bool> done)
+        {
+            var key = v.Model.Key;
+            if (!readingBattery.TryAdd(key, true)) return;
+            Changed?.Invoke();
+            var shown = Task.Delay(ShowReadingMs);
+            Action<bool> finish = ok => shown.ContinueWith(_ =>
+            {
+                readingBattery.TryRemove(key, out bool _);
+                Changed?.Invoke();
+                done(ok);
+            });
+
+            var link = LinkOf(v.Model);
+            if (v.Connection != Connection.Bluetooth && link != null) link.ReadBattery(finish);
+            else Task.Run(() =>
+            {
+                bool ok = false;
+                try
+                {
+                    lock (pcGate) ReadPcSideLocked(true);
+                    ok = View(v.Model).BluetoothBattery != null;
+                }
+                catch (Exception ex) { Log.Error("Reading the battery", ex); }
+                finish(ok);
+            });
+        }
 
         public void SetPreset(DeviceView v, string preset) => Sound(v, v.Game, () => sound.SetPreset(v.Model, v.Game, preset));
         public void SetDrc(DeviceView v, string level) => Sound(v, v.Game, () => sound.SetDrc(v.Model, v.Game, level));

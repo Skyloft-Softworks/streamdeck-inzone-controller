@@ -95,7 +95,7 @@ namespace InzoneDeck.Sim
             Write($"WINDOWS VOLUME {(endpointId == MicId ? "mic" : endpointId == BluetoothId ? "bluetooth" : "other")} {percent}");
         }
 
-        public int? BluetoothBattery(Model model) => 70;
+        public int? BluetoothBattery(Model model) => (int?)World()["bluetoothBattery"] ?? 70;
         public bool IsHubRunning() => Is("hub");
         public string SelectedProfileId { get; set; }
         public bool IsEarTipSoundConfigured() => true;
@@ -163,6 +163,7 @@ namespace InzoneDeck.Sim
                 return;
             }
             if (!settings.ContainsKey(id)) return;
+            if (w["battery"] != null) settings[4] = w["battery"].Select(x => (byte)x).ToArray();
             if (kind == 2)
             {
                 var value = c.Skip(11).Take(c.Length - 12).ToArray();

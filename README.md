@@ -109,7 +109,7 @@ Each key has its own headset setting. Keys that change a value in steps repeat w
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press to read it again. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press the key to fetch the current level. |
 
 ### Text on the keys
 
@@ -148,7 +148,8 @@ earlier sound settings. Restarting it after making changes, or keeping it closed
 
 ## Known limitations
 
-- The charging case level is only updated when the headset reports it, so it can be out of date.
+- The charging case level can be out of date, also after pressing the key. The headset only learns it when an
+  earbud is put into or taken out of the case.
 
 ## Troubleshooting
 

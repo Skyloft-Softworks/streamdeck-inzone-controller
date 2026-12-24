@@ -388,9 +388,19 @@ namespace InzoneDeck.Deck
                     level = mode == "right" ? h.BatteryRight : mode == "case" ? h.BatteryCase : h.BatteryLeft;
                     if (NoHeadset(r, Feature.Battery, level, icon, label, out var face)) return face;
                 }
-                return new KeyFace { Icon = icon, Label = label, Value = level + "%", Gauge = level };
+                return new KeyFace { Icon = icon, Label = label, Value = r.View.ReadingBattery ? "READING" : level + "%", Gauge = level };
             },
-            Press = r => r.Link?.Refresh(),
+            Press = r =>
+            {
+                var trouble = r.View.Connection == Connection.Bluetooth ? null : HeadsetTrouble(r, Feature.Battery, true);
+                if (trouble != null)
+                {
+                    // Looks for the headset again too, in case it has only just been switched on.
+                    r.Link?.Refresh();
+                    throw new UnavailableException($"{r.View.Model.Name}: {trouble}");
+                }
+                r.Devices.ReadBattery(r.View, r.Done);
+            },
         };
 
         // ---- Shared ----------------------------------------------------------------------------

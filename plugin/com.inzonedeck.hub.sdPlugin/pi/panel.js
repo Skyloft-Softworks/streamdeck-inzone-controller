@@ -59,7 +59,7 @@ const ACTIONS = {
       ? [["left", "Left earbud"], ["right", "Right earbud"], ["case", "Charging case"]]
       : [["headset", "Headset"]]),
     modeLabel: "Show",
-    hint: "The headset reports the charging case when an earbud is put in or taken out. Press the key to read again.",
+    hint: "Press the key to fetch the current level. The headset only learns the charging case level when an earbud is put in or taken out.",
   },
 };
 

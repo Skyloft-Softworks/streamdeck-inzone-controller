@@ -54,6 +54,7 @@ namespace InzoneDeck.Protocol
         ushort transaction;
         volatile bool disposed;
         bool refreshRequested;
+        Action<bool> batteryRequested;
         long lastReceive;
 
         sealed class Pending
@@ -101,6 +102,19 @@ namespace InzoneDeck.Protocol
         {
             lock (gate) refreshRequested = true;
             wake.Set();
+        }
+
+        /// <summary>Asks for the battery ahead of everything else. Tells whether the headset answered.</summary>
+        public void ReadBattery(Action<bool> done)
+        {
+            bool closed;
+            lock (gate)
+            {
+                closed = disposed;
+                if (!closed) batteryRequested += done;
+            }
+            if (closed) done(false);
+            else wake.Set();
         }
 
         public bool SetVolume(int value, Action<bool> done) => Set(Setting.Volume, done, p => p[1] = Clamp(value, 0, 30));
@@ -188,8 +202,24 @@ namespace InzoneDeck.Protocol
             }
         }
 
+        bool AnswerBatteryRequest()
+        {
+            Action<bool> done;
+            lock (gate)
+            {
+                done = batteryRequested;
+                batteryRequested = null;
+            }
+            if (done == null) return false;
+            bool ok = false;
+            try { ok = Ask(Setting.Battery, MessageKind.Get, null) != null || Ask(Setting.Battery, MessageKind.Get, null) != null; }
+            finally { done(ok); }
+            return true;
+        }
+
         bool SendNextPending()
         {
+            if (AnswerBatteryRequest()) return true;
             Setting id;
             Pending job;
             lock (gate)
@@ -382,9 +412,16 @@ namespace InzoneDeck.Protocol
         public void Dispose()
         {
             if (disposed) return;
-            disposed = true;
+            Action<bool> unanswered;
+            lock (gate)
+            {
+                disposed = true;
+                awaited?.Arrived.Set();
+                unanswered = batteryRequested;
+                batteryRequested = null;
+            }
             wake.Set();
-            lock (gate) awaited?.Arrived.Set();
+            unanswered?.Invoke(false);
             transport.Dispose();
         }
     }

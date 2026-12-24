@@ -135,6 +135,13 @@ try {
   await press("guide:toggle"); await shows("guide:toggle", "VOICE GUIDE | OFF");
   await press("calls:toggle"); await shows("calls:toggle", "CALL SWITCH | ON");
 
+  // Pressing a Battery key fetches the level at once, long before the regular reading each minute.
+  setWorld({ battery: [0, 41, 0, 79, 0, 55] });
+  await press("battery:left"); await shows("battery:left", "LEFT | READING", 500);
+  await shows("battery:left", "LEFT | 41%", 2000); await shows("battery:right", "RIGHT | 79%", 500); await shows("battery:case", "CASE | 55%", 500);
+  setWorld({ silent: ["04"] }); await press("battery:right"); await check("no battery answer raises an alert", () => alerts["battery:right"] === 1 || alerts);
+  await shows("battery:right", "RIGHT | 79%"); setWorld({ silent: [] });
+
   // Settings on the PC.
   await press("micvolume:up"); await shows("micvolume:up", "MIC | 85%");
   await press("equalizer:FPS2"); await shows("equalizer:cycle", "EQUALIZER | FPS-2");
@@ -155,7 +162,7 @@ try {
 
   // The user's own title takes the place of the text there.
   event("titleParametersDidChange", "battery:left", { title: "My left", titleParameters: { showTitle: true, titleAlignment: "top" } });
-  await shows("battery:left", "62%");
+  await shows("battery:left", "41%");
   await check("and is remembered", () => settings["battery:left"].titleAt === "top");
 
   // The settings panel.
@@ -168,12 +175,14 @@ try {
   await press("volume:up"); await check("a change the headset ignores raises an alert", () => alerts["volume:up"] === 1 || alerts, 8000);
   setWorld({ silent: [] });
   setWorld({ headset: false }); await shows("volume:up", "VOLUME | Headset off", 9000); await shows("equalizer:cycle", "EQUALIZER | FPS-1");
+  await press("battery:left"); await check("a Battery key raises an alert too", () => alerts["battery:left"] === 1 || alerts);
   await press("volume:up"); await check("pressing it then raises an alert", () => alerts["volume:up"] === 2 || alerts);
   setWorld({ headset: true }); await shows("noise:cycle", "NOISE | OFF", 9000);
   setWorld({ usb: false, bluetooth: true }); await shows("noise:cycle", "NOISE | USB only", 9000);
   await shows("volume:up", "VOLUME | 40%"); await shows("battery:lowest", "BATTERY | 70%"); await shows("battery:case", "CASE | USB only"); await shows("micvolume:up", "MIC | 60%");
   await press("volume:up"); await shows("volume:up", "VOLUME | 50%");
   await check("Bluetooth uses Windows' volume", () => wire().at(-1) === "WINDOWS VOLUME bluetooth 50" || wire().at(-1));
+  setWorld({ bluetoothBattery: 66 }); await press("battery:lowest"); await shows("battery:lowest", "BATTERY | 66%", 2500);
   picture("bluetooth");
   setWorld({ bluetooth: false }); await shows("volume:up", "VOLUME | Unplugged", 9000); await shows("equalizer:cycle", "EQUALIZER | Unplugged");
   setWorld({ usb: true }); await shows("noise:cycle", "NOISE | OFF", 9000);
@@ -184,7 +193,7 @@ try {
   for (const [k, d] of [["volume:h9", "h9"], ["volume:h7", "h7"], ["noise:h7", "h7"], ["battery:h7", "h7"], ["poweroff:h7", "h7"]]) add(k, { device: d });
   setWorld({ usb: true, product: "0E53", model: 1 });
   await check("H7 volume is read", () => /^VOLUME \| \d+%$/.test(texts("volume:h7")) || texts("volume:h7"), 20000); await shows("volume:h9", "VOLUME | Unplugged"); await shows("noise:h7", "NOISE | Not on H7");
-  await shows("poweroff:h7", "AUTO OFF | 15 MIN"); await shows("battery:h7", "BATTERY | 62%");
+  await shows("poweroff:h7", "AUTO OFF | 15 MIN"); await shows("battery:h7", "BATTERY | 41%");
   setWorld({ hub: true }); await shows("volume:h7", "VOLUME | Close Hub", 9000);
   setWorld({ hub: false }); await check("H7 volume is read", () => /^VOLUME \| \d+%$/.test(texts("volume:h7")) || texts("volume:h7"), 20000);
 
