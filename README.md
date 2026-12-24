@@ -4,8 +4,9 @@ A Stream Deck plugin for Sony INZONE headphones. It puts the settings of INZONE 
 and shows their current values.
 
 > [!IMPORTANT]
-> Sony's [INZONE Hub](https://www.sony.net/inzonehub-support) must be installed on the PC for this plugin to function. Open it once with the headset
-> connected before using the plugin. It does not need to stay open.
+> Sony's [INZONE Hub](https://www.sony.net/inzonehub-support) application must be installed on your PC for this plugin to function. Open it once with your INZONE headset/earbuds
+> connected before using the plugin. INZONE Hub does not need to stay open for this plugin to function.
+> Because Sony INZONE Hub is released exclusively on Windows, this plugin unfortunately can't be used on macOS.
 
 > [!NOTE]
 > INZONE Buds report their battery level only while they are in use, meaning out of the case, turned on and
