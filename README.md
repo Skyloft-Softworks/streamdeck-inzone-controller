@@ -26,7 +26,7 @@ and shows their current values.
 |---|---|---|
 | Stream Deck | 8.0.0 | 6.6 |
 | INZONE Hub | 1.0.21.0 | Not known |
-| Windows | 11 | 10, with .NET Framework 4.8 |
+| Windows | 11 | 11 |
 
 Versions other than the tested ones have not been tried. macOS is not supported.
 
