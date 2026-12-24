@@ -3,6 +3,10 @@
 A Stream Deck plugin for Sony INZONE headphones. It puts the settings of INZONE Hub on Stream Deck keys
 and shows their current values.
 
+> [!IMPORTANT]
+> Sony's INZONE Hub must be installed on the PC for this plugin to function. Open it once with the headset
+> connected before using the plugin. It does not need to stay open.
+
 <p align="center"><img src="docs/keys.png" width="820" alt="Example keys: sound profile, equalizer, volume, balance, noise cancelling, spatial sound, microphone and battery"></p>
 
 - [Compatibility](#compatibility)
@@ -25,9 +29,6 @@ and shows their current values.
 | Windows | 11 | 10, with .NET Framework 4.8 |
 
 Versions other than the tested ones have not been tried. macOS is not supported.
-
-INZONE Hub must be installed and must have been opened once with the headset connected. It does not need
-to be running for the keys to work.
 
 ### Headsets
 
@@ -53,10 +54,11 @@ The other settings need the USB transceiver, as they do in INZONE Hub.
 
 ## Installation
 
-1. Double-click `com.inzonedeck.hub.streamDeckPlugin` and confirm the installation in Stream Deck.
-2. Connect the headset through its USB transceiver or cable.
-3. Drag an action from **INZONE Hub Controls** onto a key.
-4. Choose the headset and what the key does in the settings below the keys.
+1. Install INZONE Hub from Sony's website, if it is not installed yet.
+2. Connect the headset through its USB transceiver or cable, and open INZONE Hub once.
+3. Double-click `com.inzonedeck.hub.streamDeckPlugin` and confirm the installation in Stream Deck.
+4. Drag an action from **INZONE Hub Controls** onto a key.
+5. Choose the headset and what the key does in the settings below the keys.
 
 To update, double-click the newer file. Existing keys and their settings are kept.
 
