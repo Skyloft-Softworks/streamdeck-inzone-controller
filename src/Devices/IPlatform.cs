@@ -29,7 +29,8 @@ namespace InzoneDeck.Devices
     {
         string AppDataFolder { get; }
         string ProgramDataFolder { get; }
-        string BackupFolder { get; }
+        /// <summary>The plugin's own files, which outlive an update of the plugin.</summary>
+        string DataFolder { get; }
 
         IList<Dongle> FindDongles();
         ITransport Open(Dongle dongle);

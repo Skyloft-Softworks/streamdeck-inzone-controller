@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -40,6 +41,7 @@ namespace InzoneDeck.Devices
 
         readonly IPlatform platform;
         readonly HubSound sound;
+        readonly BatteryMemory batteries;
         readonly object gate = new object();
         /// <summary>Held while files and volumes are read or changed, so a poll cannot bring back an older value.</summary>
         readonly object pcGate = new object();
@@ -61,6 +63,7 @@ namespace InzoneDeck.Devices
         {
             this.platform = platform;
             sound = new HubSound(platform);
+            batteries = new BatteryMemory(Path.Combine(platform.DataFolder, "battery.json"));
         }
 
         public bool HubRunning => hubRunning;
@@ -87,6 +90,7 @@ namespace InzoneDeck.Devices
                 }
                 bool batteryDue = poll % BluetoothEveryPolls == 0;
                 Try("PC settings", () => { ReadPcSide(batteryDue); return true; }, false);
+                RememberBatteries();
                 Changed?.Invoke();
                 wake.WaitOne(PollMs);
             }
@@ -108,6 +112,20 @@ namespace InzoneDeck.Devices
                 return otherwise;
             }
         }
+
+        void RememberBatteries()
+        {
+            Tuple<Dongle, HeadsetLink>[] open;
+            lock (gate) open = links.Values.ToArray();
+            foreach (var link in open)
+            {
+                var state = link.Item2.State;
+                // H9 and H7 share a dongle, so the level waits until the headset has said which one it is.
+                if (state.Linked && state.ModelId != null) batteries.Remember(Models.ByProduct(link.Item1.ProductId, state.ModelId), state, DateTime.UtcNow);
+            }
+        }
+
+        public BatteryReading LastBattery(Model model, string part) => batteries.Last(model, part);
 
         void Scan()
         {

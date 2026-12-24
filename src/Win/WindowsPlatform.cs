@@ -19,7 +19,7 @@ namespace InzoneDeck.Win
 
         public string AppDataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Sony", "INZONE Hub");
         public string ProgramDataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Sony", "INZONE Hub");
-        public string BackupFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "InzoneDeck", "Backup");
+        public string DataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "InzoneDeck");
 
         public IList<Dongle> FindDongles()
         {

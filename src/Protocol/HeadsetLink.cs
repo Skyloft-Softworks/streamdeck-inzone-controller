@@ -246,9 +246,18 @@ namespace InzoneDeck.Protocol
             var status = Ask(Setting.LinkStatus, MessageKind.Get, null);
             bool linked = status != null
                 ? IsLinked(status.Param)
-                : Ask(Setting.Battery, MessageKind.Get, null) != null;
+                : HasLevel(Ask(Setting.Battery, MessageKind.Get, null));
             SetLinked(linked);
             return linked;
+        }
+
+        /// <summary>Some dongles answer for a headset that is off, with 0xFF in place of the level.</summary>
+        static bool HasLevel(HciEvent battery)
+        {
+            if (battery == null) return false;
+            for (int i = 1; i < battery.Param.Length; i += 2)
+                if (battery.Param[i] != 0xFF) return true;
+            return false;
         }
 
         static bool IsLinked(byte[] p)

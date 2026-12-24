@@ -51,7 +51,7 @@ namespace InzoneDeck.Deck
             if (Gauge.HasValue)
             {
                 placed = "translate(54 54) scale(0.5625)";
-                AppendRing(svg, Gauge.Value);
+                AppendRing(svg, Gauge.Value, Look == Look.Off);
             }
             svg.Append($"<g transform=\"{placed}\">").Append(Glyph(Icon).Replace("{main}", main).Replace("{accent}", accent)).Append("</g>");
             if (!HideLabel) AppendText(svg, Label, 27, 19, Look == Look.Unavailable ? Grey : Soft);
@@ -59,11 +59,11 @@ namespace InzoneDeck.Deck
             return svg.Append("</svg>").ToString();
         }
 
-        static void AppendRing(StringBuilder svg, int percent)
+        static void AppendRing(StringBuilder svg, int percent, bool dimmed)
         {
             const double radius = 31;
             svg.Append(F($"<circle cx=\"72\" cy=\"72\" r=\"{radius}\" fill=\"none\" stroke=\"{Track}\" stroke-width=\"6\"/>"));
-            string colour = percent <= 15 ? Red : percent <= 35 ? Amber : Green;
+            string colour = percent <= 15 ? (dimmed ? "#7A3532" : Red) : percent <= 35 ? (dimmed ? "#7A5A2A" : Amber) : dimmed ? "#326B48" : Green;
             if (percent >= 100)
                 svg.Append(F($"<circle cx=\"72\" cy=\"72\" r=\"{radius}\" fill=\"none\" stroke=\"{colour}\" stroke-width=\"6\"/>"));
             else if (percent > 0)

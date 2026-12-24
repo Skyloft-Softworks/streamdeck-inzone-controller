@@ -374,10 +374,11 @@ namespace InzoneDeck.Deck
                 string icon = "battery-" + mode;
                 string label = mode == "headset" ? "BATTERY" : mode.ToUpperInvariant();
                 int? level;
+                KeyFace face;
                 if (r.View.Connection == Connection.Bluetooth)
                 {
                     // Windows only gives one level for the whole headset, so the key does not name a side.
-                    if (mode == "case") return Unavailable(icon, label, "USB only");
+                    if (mode == "case") return LastKnown(r, mode, icon, label) ?? Unavailable(icon, label, "USB only");
                     label = "BATTERY";
                     level = r.View.BluetoothBattery;
                     if (level == null) return Unavailable(icon, label, "Unknown");
@@ -386,7 +387,7 @@ namespace InzoneDeck.Deck
                 {
                     var h = r.View.Headset;
                     level = mode == "right" ? h.BatteryRight : mode == "case" ? h.BatteryCase : h.BatteryLeft;
-                    if (NoHeadset(r, Feature.Battery, level, icon, label, out var face)) return face;
+                    if (NoHeadset(r, Feature.Battery, level, icon, label, out face)) return LastKnown(r, mode, icon, label) ?? face;
                 }
                 return new KeyFace { Icon = icon, Label = label, Value = r.View.ReadingBattery ? "READING" : level + "%", Gauge = level };
             },
@@ -402,6 +403,14 @@ namespace InzoneDeck.Deck
                 r.Devices.ReadBattery(r.View, r.Done);
             },
         };
+
+        /// <summary>The last level that was read, dimmed and with its age. Null if there never was one.</summary>
+        static KeyFace LastKnown(KeyRequest r, string part, string icon, string label)
+        {
+            var last = r.View.Model.Has(Feature.Battery) ? r.Devices.LastBattery(r.View.Model, part) : null;
+            if (last == null) return null;
+            return new KeyFace { Icon = icon, Label = label + " " + last.Age(DateTime.UtcNow), Value = last.Percent + "%", Gauge = last.Percent, Look = Look.Off };
+        }
 
         // ---- Shared ----------------------------------------------------------------------------
 

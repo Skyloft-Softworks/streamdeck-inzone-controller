@@ -177,9 +177,13 @@ try {
   setWorld({ headset: false }); await shows("volume:up", "VOLUME | Headset off", 9000); await shows("equalizer:cycle", "EQUALIZER | FPS-1");
   await press("battery:left"); await check("a Battery key raises an alert too", () => alerts["battery:left"] === 1 || alerts);
   await press("volume:up"); await check("pressing it then raises an alert", () => alerts["volume:up"] === 2 || alerts);
-  setWorld({ headset: true }); await shows("noise:cycle", "NOISE | OFF", 9000);
+  await shows("battery:right", "RIGHT 1M AGO | 79%"); await shows("battery:case", "CASE 1M AGO | 55%");
+  picture("off");
+  setWorld({ headset: true, battery: [0, 41, 0, 255, 255, 55] }); await shows("noise:cycle", "NOISE | OFF", 9000);
+  await shows("battery:right", "RIGHT 1M AGO | 79%"); await shows("battery:case", "CASE | 55%");
+  setWorld({ battery: [0, 41, 0, 79, 0, 55] }); await press("battery:right"); await shows("battery:right", "RIGHT | 79%");
   setWorld({ usb: false, bluetooth: true }); await shows("noise:cycle", "NOISE | USB only", 9000);
-  await shows("volume:up", "VOLUME | 40%"); await shows("battery:lowest", "BATTERY | 70%"); await shows("battery:case", "CASE | USB only"); await shows("micvolume:up", "MIC | 60%");
+  await shows("volume:up", "VOLUME | 40%"); await shows("battery:lowest", "BATTERY | 70%"); await shows("battery:case", "CASE 1M AGO | 55%"); await shows("micvolume:up", "MIC | 60%");
   await press("volume:up"); await shows("volume:up", "VOLUME | 50%");
   await check("Bluetooth uses Windows' volume", () => wire().at(-1) === "WINDOWS VOLUME bluetooth 50" || wire().at(-1));
   setWorld({ bluetoothBattery: 66 }); await press("battery:lowest"); await shows("battery:lowest", "BATTERY | 66%", 2500);

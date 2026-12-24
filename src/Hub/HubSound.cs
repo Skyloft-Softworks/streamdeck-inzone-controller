@@ -213,8 +213,9 @@ namespace InzoneDeck.Hub
         void BackUp(string path)
         {
             if (!backedUp.Add(path)) return;
-            Directory.CreateDirectory(platform.BackupFolder);
-            var copy = Path.Combine(platform.BackupFolder, Path.GetFileName(path));
+            var folder = Path.Combine(platform.DataFolder, "Backup");
+            Directory.CreateDirectory(folder);
+            var copy = Path.Combine(folder, Path.GetFileName(path));
             if (!File.Exists(copy)) File.Copy(path, copy);
         }
 

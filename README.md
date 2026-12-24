@@ -7,12 +7,20 @@ and shows their current values.
 > Sony's [INZONE Hub](https://www.sony.net/inzonehub-support) must be installed on the PC for this plugin to function. Open it once with the headset
 > connected before using the plugin. It does not need to stay open.
 
+> [!NOTE]
+> INZONE Buds report their battery level only while they are in use, meaning out of the case, turned on and
+> connected. They turn off in the case, and the case has no wireless connection of its own. This is how the
+> hardware works, not a limit of the plugin or INZONE Hub. While a level cannot be read, its key shows the
+> last known value, dimmed, with its age. The other wireless INZONE headsets are expected to behave the same
+> way, but this has not been confirmed. See [Battery levels](#battery-levels).
+
 <p align="center"><img src="docs/keys.png" width="820" alt="Example keys: sound profile, equalizer, volume, balance, noise cancelling, spatial sound, microphone and battery"></p>
 
 - [Compatibility](#compatibility)
 - [Installation](#installation)
 - [Actions](#actions)
 - [Key messages](#key-messages)
+- [Battery levels](#battery-levels)
 - [Using INZONE Hub at the same time](#using-inzone-hub-at-the-same-time)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
@@ -109,7 +117,7 @@ Each key has its own headset setting. Keys that change a value in steps repeat w
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press the key to fetch the current level. |
+| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press the key to fetch the current level. Shows the last known level when the headset is off. |
 
 ### Text on the keys
 
@@ -122,12 +130,46 @@ settings. A title entered in Stream Deck replaces the text in the same position.
 |---|---|
 | USB only | The headset is on Bluetooth, where this setting is not available. |
 | Headset off | The transceiver is connected, but the headset does not respond. |
+| 5M AGO, 2H AGO, 3D AGO | A Battery key shows the last known level, read that many minutes, hours or days ago. |
 | Unplugged | The headset was not found. |
 | Open Hub once | INZONE Hub has no sound file for this headset yet. Open INZONE Hub with the headset connected. |
 | Close Hub | INZONE Hub is using the transceiver (H9 and H7 only). |
 | Not on ... | This headset does not have the setting. |
 | No reading | The headset did not report a value. |
 | Yellow warning triangle | The key press had no effect. |
+
+## Battery levels
+
+Pressing a Battery key fetches the current level. If the headset does not answer, the key shows a warning
+triangle and then the last known level.
+
+For example, `LEFT 2H AGO` and a dimmed `62%` mean that the left earbud was at 62% when it was last
+connected, two hours ago. The real level may be different by now: earbuds charge while they are in the
+case, and charging them drains the case.
+
+### INZONE Buds
+
+| Situation | What can be read |
+|---|---|
+| Both earbuds out of the case and connected | Both earbuds, and the last case level they passed on |
+| One earbud in the case, the other connected | The connected earbud and the case |
+| Both earbuds in the case, or turned off | Nothing |
+
+The case passes its level on through an earbud, at the moment that earbud is put in. To get a new case
+level, put one earbud in the case, keep the other one connected, wait a minute or two and press the key.
+
+This behavior has been measured on INZONE Buds by the independent projects OpenInzone and
+[ZoneOut](https://github.com/marcinjakubowski/zoneout).
+
+### Other headsets
+
+| Headset | Battery level while turned off |
+|---|---|
+| INZONE H9 II, H9, H7, H5 | Expected to be unavailable, as on INZONE Buds. Not confirmed on hardware. |
+| INZONE H3, H6 Air, E9 | Not applicable. These are wired and have no battery level to show. |
+
+The wireless headsets also report their own level over the wireless link, so the plugin treats them the
+same way. They have one battery and no charging case.
 
 ## Using INZONE Hub at the same time
 
@@ -148,8 +190,7 @@ earlier sound settings. Restarting it after making changes, or keeping it closed
 
 ## Known limitations
 
-- The charging case level can be out of date, also after pressing the key. The headset only learns it when an
-  earbud is put into or taken out of the case.
+- The charging case level can be out of date. See [Battery levels](#battery-levels).
 
 ## Troubleshooting
 

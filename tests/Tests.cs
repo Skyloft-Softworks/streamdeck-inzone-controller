@@ -124,7 +124,7 @@ public sealed class HubSoundTests : IDisposable, IPlatform
     public void Dispose() => Directory.Delete(root, true);
     public string AppDataFolder => Path.Combine(root, "AppData");
     public string ProgramDataFolder => @"C:\ProgramData\Sony\INZONE Hub";
-    public string BackupFolder => Path.Combine(root, "Backup");
+    public string DataFolder => Path.Combine(root, "Data");
     public IList<Dongle> FindDongles() => new Dongle[0];
     public ITransport Open(Dongle dongle) => throw new NotSupportedException();
     public IList<AudioEndpoint> FindEndpoints() => new AudioEndpoint[0];
@@ -200,8 +200,36 @@ public sealed class HubSoundTests : IDisposable, IPlatform
     {
         sound.SetPreset(buds, game, "FPS3");
         sound.SetPreset(buds, game, "FLAT");
-        Assert.Equal(Fixture.Text("game-fps1-high.yaml"), File.ReadAllText(Path.Combine(BackupFolder, "{aaaa}.yaml")));
-        Assert.True(File.Exists(Path.Combine(BackupFolder, "SoundProfile.json")));
+        Assert.Equal(Fixture.Text("game-fps1-high.yaml"), File.ReadAllText(Path.Combine(DataFolder, "Backup", "{aaaa}.yaml")));
+        Assert.True(File.Exists(Path.Combine(DataFolder, "Backup", "SoundProfile.json")));
+    }
+}
+
+public class BatteryMemoryTests
+{
+    static readonly DateTime Now = new DateTime(2026, 1, 2, 12, 0, 0, DateTimeKind.Utc);
+
+    [Theory]
+    [InlineData(0, "1M AGO"), InlineData(-5, "1M AGO"), InlineData(59, "59M AGO"), InlineData(60, "1H AGO"), InlineData(1439, "23H AGO"), InlineData(4400, "3D AGO")]
+    public void Ages_are_short(int minutes, string text) =>
+        Assert.Equal(text, new BatteryReading { At = Now.AddMinutes(-minutes) }.Age(Now));
+
+    [Fact]
+    public void Levels_survive_a_restart_and_a_missing_side()
+    {
+        var folder = Directory.CreateTempSubdirectory("inzone").FullName;
+        var path = Path.Combine(folder, "new", "battery.json");
+        var buds = Models.ByKey("buds");
+        var memory = new BatteryMemory(path);
+        memory.Remember(buds, new HeadsetState { BatteryLeft = 62, BatteryRight = 80, BatteryCase = 30 }, Now);
+        memory.Remember(buds, new HeadsetState { BatteryLeft = 61, BatteryCase = 30 }, Now.AddMinutes(5));
+        var again = new BatteryMemory(path);
+        Assert.Equal((61, Now.AddMinutes(5)), (again.Last(buds, "left").Percent, again.Last(buds, "left").At));
+        Assert.Equal((80, Now), (again.Last(buds, "right").Percent, again.Last(buds, "right").At));
+        Assert.Null(again.Last(Models.ByKey("h9"), "headset"));
+        File.WriteAllText(path, "{ broken");
+        Assert.Null(new BatteryMemory(path).Last(buds, "left"));
+        Directory.Delete(folder, true);
     }
 }
 

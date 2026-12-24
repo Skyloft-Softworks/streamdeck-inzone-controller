@@ -55,7 +55,7 @@ namespace InzoneDeck.Sim
 
         public string AppDataFolder => Path.Combine(folder, "AppData");
         public string ProgramDataFolder => Path.Combine(folder, "ProgramData");
-        public string BackupFolder => Path.Combine(folder, "Backup");
+        public string DataFolder => Path.Combine(folder, "Data");
 
         public IList<Dongle> FindDongles()
         {
