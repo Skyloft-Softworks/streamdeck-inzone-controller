@@ -64,11 +64,13 @@ The other settings need the USB transceiver, as they do in INZONE Hub.
 
 1. Install [INZONE Hub](https://www.sony.net/inzonehub-support) from Sony's website, if it is not installed yet.
 2. Connect the headset through its USB transceiver or cable, and open INZONE Hub once.
-3. Double-click `com.inzonedeck.hub.streamDeckPlugin` and confirm the installation in Stream Deck.
+3. Download `com.inzonedeck.hub.streamDeckPlugin` from the
+   [latest release](https://github.com/mickey-skyloft/inzone-streamdeck/releases/latest), double-click it and
+   confirm the installation in Stream Deck.
 4. Drag an action from **INZONE Hub Controls** onto a key.
 5. Choose the headset and what the key does in the settings below the keys.
 
-To update, double-click the newer file. Existing keys and their settings are kept.
+To update, download and double-click the newer file. Existing keys and their settings are kept.
 
 ## Actions
 
