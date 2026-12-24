@@ -19,14 +19,13 @@ ACTIONS = [
     ("guide", "Notification & Voice Guide", "Turn the notification sounds and the voice guide on or off."),
     ("calls", "Call Connection Switching", "Turn automatic connection switching for outgoing and incoming calls on or off."),
     ("battery", "Battery", "See the battery of the left earbud, right earbud, charging case or headset."),
-    ("hub", "Refresh INZONE Hub", "Restart INZONE Hub, so that its window shows the changes made from Stream Deck."),
 ]
 
 manifest = {
     "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
     "UUID": ID,
     "Name": "INZONE Hub Controls",
-    "Version": "0.2.0.0",
+    "Version": "0.2.1.0",
     "Author": "Mickey",
     "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
     "Category": "INZONE Hub Controls",

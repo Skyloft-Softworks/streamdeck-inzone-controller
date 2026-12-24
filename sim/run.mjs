@@ -87,7 +87,7 @@ try {
     "noise:cycle": { mode: "cycle" }, "noise:nc": { mode: "nc" }, "noise:ambient": { mode: "ambient" }, "noise:off": { mode: "off" },
     "ambientlevel:up": { mode: "up" }, "ambientlevel:down": { mode: "down" }, "focus:toggle": { mode: "toggle" },
     "poweroff:toggle": {}, "guide:toggle": {}, "calls:toggle": {},
-    "battery:left": { mode: "left" }, "battery:right": { mode: "right" }, "battery:case": { mode: "case" }, "battery:lowest": { mode: "lowest" }, "hub:": {},
+    "battery:left": { mode: "left" }, "battery:right": { mode: "right" }, "battery:case": { mode: "case" }, "battery:lowest": { mode: "lowest" },
   })) add(key, s);
 
   // What a fresh key shows.
@@ -109,7 +109,7 @@ try {
   await shows("battery:left", "LEFT | 62%");
   await shows("battery:right", "RIGHT | 80%");
   await shows("battery:case", "CASE | 0%");
-  await shows("battery:lowest", "LEFT | 62%"); await shows("hub:", "INZONE HUB | CLOSED");
+  await shows("battery:lowest", "LEFT | 62%");
   picture("connected");
 
   // Settings in the headset.
@@ -162,14 +162,6 @@ try {
   send({ event: "propertyInspectorDidAppear", action: "com.inzonedeck.hub.profile", context: "profile:cycle", device: "d" });
   await check("the panel hears about headsets and profiles", () => panel?.preferred === "buds" && panel.profiles.length === 2 && panel.devices.length === 8 || panel);
   if (pictures) fs.writeFileSync(path.join(pictures, "panel.json"), JSON.stringify(panel));
-
-  // Restarting INZONE Hub.
-  setWorld({ hub: true }); await shows("hub:", "INZONE HUB | REFRESH", 9000);
-  await press("hub:"); await shows("hub:", "INZONE HUB | WAIT"); await press("hub:");
-  await shows("hub:", "INZONE HUB | REFRESH"); await sleep(800);
-  await check("a second press while it restarts does nothing", () => wire().filter((l) => l === "HUB RESTARTED").length === 1);
-  setWorld({ hubRefuses: true }); await press("hub:"); await check("a refusal raises an alert", () => alerts["hub:"] === 1 || alerts);
-  setWorld({ hub: false });
 
   // Trouble.
   setWorld({ silent: ["21"] });

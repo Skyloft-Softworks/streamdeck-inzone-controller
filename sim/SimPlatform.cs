@@ -97,14 +97,6 @@ namespace InzoneDeck.Sim
 
         public int? BluetoothBattery(Model model) => 70;
         public bool IsHubRunning() => Is("hub");
-
-        public void RestartHub()
-        {
-            if (Is("hubRefuses")) throw new InvalidOperationException("INZONE Hub did not agree to close.");
-            Thread.Sleep(600);
-            Write("HUB RESTARTED");
-        }
-
         public string SelectedProfileId { get; set; }
         public bool IsEarTipSoundConfigured() => true;
     }

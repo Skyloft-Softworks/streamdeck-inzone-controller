@@ -9,6 +9,7 @@ and shows their current values.
 - [Installation](#installation)
 - [Actions](#actions)
 - [Key messages](#key-messages)
+- [Using INZONE Hub at the same time](#using-inzone-hub-at-the-same-time)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
@@ -102,12 +103,11 @@ Each key has its own headset setting. Keys that change a value in steps repeat w
 | <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/guide.svg" width="56" alt=""> | **Notification & Voice Guide** | Toggles notification sounds and voice guidance, or always turns them on or off. |
 | <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/calls.svg" width="56" alt=""> | **Call Connection Switching** | Toggles automatic connection switching for outgoing and incoming calls, or always turns it on or off. |
 
-### Status and tools
+### Status
 
 | | Action | What the key does |
 |---|---|---|
 | <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press to read it again. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/hub.svg" width="56" alt=""> | **Refresh INZONE Hub** | Restarts INZONE Hub so that its window shows changes made from Stream Deck. Starts it if it is closed. |
 
 ### Text on the keys
 
@@ -127,13 +127,25 @@ settings. A title entered in Stream Deck replaces the text in the same position.
 | No reading | The headset did not report a value. |
 | Yellow warning triangle | The key press had no effect. |
 
+## Using INZONE Hub at the same time
+
+Changes made from Stream Deck take effect immediately, but INZONE Hub does not show them while it is
+running. Its window keeps the values it had before the change.
+
+This is a limitation of INZONE Hub. It loads its settings when it starts, and no way has been found
+for another program to make it load them again. The keys on the Stream Deck show the current values.
+
+To update INZONE Hub:
+
+1. Right-click the INZONE Hub icon in the Windows notification area and quit the program. Closing the
+   window is not enough, because INZONE Hub keeps running in the background.
+2. Open INZONE Hub again.
+
+If the headset reconnects while INZONE Hub is running with outdated values, INZONE Hub may restore its
+earlier sound settings. Restarting it after making changes, or keeping it closed, avoids this.
+
 ## Known limitations
 
-- **INZONE Hub does not show changes made from Stream Deck until it restarts.** It reads its settings when
-  it starts. Use the Refresh INZONE Hub action, or quit it from the notification area and open it again.
-  Do not restart it during a firmware update.
-- INZONE Hub may restore its earlier sound settings if the headset reconnects while it is running with
-  outdated values.
 - The charging case level is only updated when the headset reports it, so it can be out of date.
 
 ## Troubleshooting

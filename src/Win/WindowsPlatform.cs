@@ -73,12 +73,10 @@ namespace InzoneDeck.Win
 
         public bool IsHubRunning()
         {
-            var running = Process.GetProcessesByName(HubProcess.Name);
+            var running = Process.GetProcessesByName("INZONEHub");
             foreach (var p in running) p.Dispose();
             return running.Length > 0;
         }
-
-        public void RestartHub() => HubProcess.Restart();
 
         public string SelectedProfileId
         {

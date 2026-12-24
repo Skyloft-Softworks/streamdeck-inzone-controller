@@ -66,7 +66,6 @@ namespace InzoneDeck.Deck
             ["guide"] = Switch(Feature.VoiceGuide, "VOICE GUIDE", "guide", h => h.VoiceGuide, (l, on, done) => l.SetVoiceGuide(on, done)),
             ["calls"] = Switch(Feature.CallSwitching, "CALL SWITCH", "calls", h => h.CallSwitching, (l, on, done) => l.SetCallSwitching(on, done)),
             ["battery"] = Battery(),
-            ["hub"] = Hub(),
         };
 
         public static IEnumerable<string> Names => All.Keys;
@@ -392,16 +391,6 @@ namespace InzoneDeck.Deck
                 return new KeyFace { Icon = icon, Label = label, Value = level + "%", Gauge = level };
             },
             Press = r => r.Link?.Refresh(),
-        };
-
-        // ---- INZONE Hub itself -----------------------------------------------------------------
-
-        static KeyAction Hub() => new KeyAction
-        {
-            Draw = r => r.Devices.HubRestarting ? Choice("hub-refresh", "INZONE HUB", "WAIT", false)
-                : r.Devices.HubRunning ? Shown("hub-refresh", "INZONE HUB", "REFRESH")
-                : Choice("hub-refresh", "INZONE HUB", "CLOSED", false),
-            Press = r => r.Devices.RestartHub(r.Done),
         };
 
         // ---- Shared ----------------------------------------------------------------------------
