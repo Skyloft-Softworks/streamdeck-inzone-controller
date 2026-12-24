@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AssemblyName>inzone-deck</AssemblyName>
+    <RootNamespace>InzoneDeck</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <DebugType>embedded</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icons/*.svg" LogicalName="Icons.%(Filename).svg" />
+  </ItemGroup>
+  <!-- A build with a pretend headset, for testing without the hardware: dotnet build -p:Simulator=true -->
+  <PropertyGroup Condition="'$(Simulator)' == 'true'">
+    <DefineConstants>$(DefineConstants);SIMULATOR</DefineConstants>
+    <OutputPath>bin/Simulator/</OutputPath>
+    <IntermediateOutputPath>obj/Simulator/</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Simulator)' == 'true'">
+    <Compile Include="../sim/*.cs" />
+  </ItemGroup>
+</Project>

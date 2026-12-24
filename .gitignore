@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+plugin/*/inzone-deck.exe*
+plugin/*/Newtonsoft.Json.dll
+plugin/*/logs/

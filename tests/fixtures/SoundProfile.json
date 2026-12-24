@@ -1,0 +1,20 @@
+﻿[
+  {
+    "ProfileID": "93e8e424-4735-43f0-9273-e0c6228c0c92",
+    "ProfileName": "Default",
+    "EQPreset": "FPS1",
+    "EQAxis": "STANDARD",
+    "EQGain_31_5Hz": 0,
+    "EQGain_63Hz": 0,
+    "EQGain_125Hz": 0,
+    "EQGain_250Hz": 0,
+    "EQGain_500Hz": 0,
+    "EQGain_1kHz": 0,
+    "EQGain_2kHz": 0,
+    "EQGain_4kHz": 0,
+    "EQGain_8kHz": 0,
+    "EQGain_16kHz": 0,
+    "Surround": false,
+    "DynamicRangeCompression": "HIGH"
+  }
+]

@@ -1,0 +1,295 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.inzonedeck.hub",
+  "Name": "INZONE Hub Controls",
+  "Version": "0.1.0.0",
+  "Author": "Mickey",
+  "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
+  "Category": "INZONE Hub Controls",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "CodePath": "inzone-deck.exe",
+  "PropertyInspectorPath": "pi/index.html",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.6"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.inzonedeck.hub.profile",
+      "Name": "Sound Profile",
+      "Tooltip": "Select one of your INZONE Hub Sound Profiles, or step through them.",
+      "Icon": "images/actions/profile",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/profile",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.equalizer",
+      "Name": "Equalizer",
+      "Tooltip": "Select an equalizer preset, or step through them.",
+      "Icon": "images/actions/equalizer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/equalizer",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.drc",
+      "Name": "Dynamic Range Control",
+      "Tooltip": "Switch between High, Low and OFF, or select one of them.",
+      "Icon": "images/actions/drc",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/drc",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.volume",
+      "Name": "Master Volume",
+      "Tooltip": "Turn the headset up or down and see the level.",
+      "Icon": "images/actions/volume",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/volume",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.balance",
+      "Name": "Game/Chat Balance",
+      "Tooltip": "Shift the balance towards game or chat.",
+      "Icon": "images/actions/balance",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/balance",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.spatial",
+      "Name": "Spatial Sound",
+      "Tooltip": "Turn Spatial Sound on or off.",
+      "Icon": "images/actions/spatial",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/spatial",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.micvolume",
+      "Name": "Microphone Volume",
+      "Tooltip": "Turn the microphone up or down and see the level.",
+      "Icon": "images/actions/micvolume",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/micvolume",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.autogain",
+      "Name": "Auto Gain Control",
+      "Tooltip": "Turn the microphone's Auto Gain Control on or off.",
+      "Icon": "images/actions/autogain",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/autogain",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.noise",
+      "Name": "Noise Cancelling / Ambient Sound",
+      "Tooltip": "Switch between Noise Cancelling, Ambient Sound and OFF, or select one of them.",
+      "Icon": "images/actions/noise",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/noise",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.ambientlevel",
+      "Name": "Ambient Sound Level",
+      "Tooltip": "Turn the Ambient Sound level up or down and see it.",
+      "Icon": "images/actions/ambientlevel",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/ambientlevel",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.focus",
+      "Name": "Focus on Voice",
+      "Tooltip": "Turn Focus on Voice on or off.",
+      "Icon": "images/actions/focus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/focus",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.poweroff",
+      "Name": "Automatic Power Off",
+      "Tooltip": "Turn Automatic Power Off on or off.",
+      "Icon": "images/actions/poweroff",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/poweroff",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.guide",
+      "Name": "Notification & Voice Guide",
+      "Tooltip": "Turn the notification sounds and the voice guide on or off.",
+      "Icon": "images/actions/guide",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/guide",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.calls",
+      "Name": "Call Connection Switching",
+      "Tooltip": "Turn automatic connection switching for outgoing and incoming calls on or off.",
+      "Icon": "images/actions/calls",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/calls",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    },
+    {
+      "UUID": "com.inzonedeck.hub.battery",
+      "Name": "Battery",
+      "Tooltip": "See the battery of the left earbud, right earbud, charging case or headset.",
+      "Icon": "images/actions/battery",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "images/keys/battery",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ]
+    }
+  ]
+}

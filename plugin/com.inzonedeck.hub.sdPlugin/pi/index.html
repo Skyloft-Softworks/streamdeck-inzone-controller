@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>INZONE Hub Controls</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="fields"></div>
+<p id="status" role="status"></p>
+<details>
+  <summary>Text on the key</summary>
+  <label class="check"><input type="checkbox" data-setting="showLabel" checked> Name above the icon</label>
+  <label class="check"><input type="checkbox" data-setting="showValue" checked> Value below the icon</label>
+  <p class="hint">A title you type yourself takes the place of the text in the same position.</p>
+</details>
+<details>
+  <summary>Something not working?</summary>
+  <p class="hint">The report lists the headsets found, their settings and recent errors. It has no serial numbers.</p>
+  <button id="report" type="button">Open diagnostic report</button>
+</details>
+<script src="panel.js"></script>
+</body>
+</html>
