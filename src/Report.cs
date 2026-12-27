@@ -15,7 +15,7 @@ namespace InzoneDeck
         public static string Build(DeviceManager devices)
         {
             var t = new StringBuilder();
-            t.AppendLine("INZONE Hub Controls for Stream Deck: diagnostic report");
+            t.AppendLine("INZONE Controller for Stream Deck: diagnostic report");
             t.AppendLine($"Plugin {typeof(Report).Assembly.GetName().Version.ToString(3)}, {Environment.OSVersion}, {DateTime.Now:yyyy-MM-dd HH:mm}");
             t.AppendLine();
             foreach (var line in devices.Describe()) t.AppendLine(line);

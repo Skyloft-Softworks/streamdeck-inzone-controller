@@ -1,4 +1,4 @@
-INZONE Hub Controls is unofficial. It is not made, endorsed or supported by Sony or Elgato.
+INZONE Controller is unofficial. It is not made, endorsed or supported by Sony or Elgato.
 INZONE is a trademark of Sony Group Corporation. Stream Deck is a trademark of Corsair/Elgato.
 
 This plugin includes Newtonsoft.Json, copyright (c) 2007 James Newton-King, under the MIT License:
