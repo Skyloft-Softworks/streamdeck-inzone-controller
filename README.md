@@ -66,7 +66,7 @@ The other settings need the USB transceiver, as they do in INZONE Hub.
 
 1. Install [INZONE Hub](https://www.sony.net/inzonehub-support) from Sony's website, if it is not installed yet.
 2. Connect the headset through its USB transceiver or cable, and open INZONE Hub once.
-3. Download `com.inzonedeck.hub.streamDeckPlugin` from the
+3. Download `com.skyloftsoftworks.inzone-controller.streamDeckPlugin` from the
    [latest release](https://github.com/skyloft-softworks/inzone-controller/releases/latest), double-click it and
    confirm the installation in Stream Deck.
 4. Drag an action from **INZONE Controller** onto a key.
@@ -82,46 +82,46 @@ Each key has its own headset setting. Keys that change a value in steps repeat w
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/profile.svg" width="56" alt=""> | **Sound Profile** | Selects one Sound Profile, or moves to the next one on each press. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/equalizer.svg" width="56" alt=""> | **Equalizer** | Selects a preset (Flat, FPS-1, FPS-2, FPS-3, RPG/Adventure, Bass Boost, Music/Video or Custom), or moves to the next one on each press. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/drc.svg" width="56" alt=""> | **Dynamic Range Control** | Cycles through High, Low and OFF, or sets one of them. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/spatial.svg" width="56" alt=""> | **Spatial Sound** | Toggles Spatial Sound, or always turns it on or off. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/profile.svg" width="56" alt=""> | **Sound Profile** | Selects one Sound Profile, or moves to the next one on each press. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/equalizer.svg" width="56" alt=""> | **Equalizer** | Selects a preset (Flat, FPS-1, FPS-2, FPS-3, RPG/Adventure, Bass Boost, Music/Video or Custom), or moves to the next one on each press. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/drc.svg" width="56" alt=""> | **Dynamic Range Control** | Cycles through High, Low and OFF, or sets one of them. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/spatial.svg" width="56" alt=""> | **Spatial Sound** | Toggles Spatial Sound, or always turns it on or off. |
 
 ### Volume
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/volume.svg" width="56" alt=""> | **Master Volume** | Raises or lowers the headset volume by a chosen step, or only shows the level. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/balance.svg" width="56" alt=""> | **Game/Chat Balance** | Moves the balance towards game or chat by a chosen step, returns it to the center, or only shows it. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/volume.svg" width="56" alt=""> | **Master Volume** | Raises or lowers the headset volume by a chosen step, or only shows the level. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/balance.svg" width="56" alt=""> | **Game/Chat Balance** | Moves the balance towards game or chat by a chosen step, returns it to the center, or only shows it. |
 
 ### Microphone
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/micvolume.svg" width="56" alt=""> | **Microphone Volume** | Raises or lowers the microphone volume by a chosen step, or only shows the level. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/autogain.svg" width="56" alt=""> | **Auto Gain Control** | Toggles Auto Gain Control, or always turns it on or off. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/micvolume.svg" width="56" alt=""> | **Microphone Volume** | Raises or lowers the microphone volume by a chosen step, or only shows the level. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/autogain.svg" width="56" alt=""> | **Auto Gain Control** | Toggles Auto Gain Control, or always turns it on or off. |
 
 ### Noise Cancelling
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/noise.svg" width="56" alt=""> | **Noise Cancelling / Ambient Sound** | Switches between Noise Cancelling and Ambient Sound, or sets Noise Cancelling, Ambient Sound or OFF. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/ambientlevel.svg" width="56" alt=""> | **Ambient Sound Level** | Raises or lowers the level by a chosen step, or only shows it. Can switch to Ambient Sound at the same time. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/focus.svg" width="56" alt=""> | **Focus on Voice** | Toggles Focus on Voice, or always turns it on or off. Can switch to Ambient Sound at the same time. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/noise.svg" width="56" alt=""> | **Noise Cancelling / Ambient Sound** | Switches between Noise Cancelling and Ambient Sound, or sets Noise Cancelling, Ambient Sound or OFF. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/ambientlevel.svg" width="56" alt=""> | **Ambient Sound Level** | Raises or lowers the level by a chosen step, or only shows it. Can switch to Ambient Sound at the same time. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/focus.svg" width="56" alt=""> | **Focus on Voice** | Toggles Focus on Voice, or always turns it on or off. Can switch to Ambient Sound at the same time. |
 
 ### Device settings
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/poweroff.svg" width="56" alt=""> | **Automatic Power Off** | Toggles Automatic Power Off, or always turns it on or off. The delay can be chosen on headsets that offer several. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/guide.svg" width="56" alt=""> | **Notification & Voice Guide** | Toggles notification sounds and voice guidance, or always turns them on or off. |
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/calls.svg" width="56" alt=""> | **Call Connection Switching** | Toggles automatic connection switching for outgoing and incoming calls, or always turns it on or off. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/poweroff.svg" width="56" alt=""> | **Automatic Power Off** | Toggles Automatic Power Off, or always turns it on or off. The delay can be chosen on headsets that offer several. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/guide.svg" width="56" alt=""> | **Notification & Voice Guide** | Toggles notification sounds and voice guidance, or always turns them on or off. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/calls.svg" width="56" alt=""> | **Call Connection Switching** | Toggles automatic connection switching for outgoing and incoming calls, or always turns it on or off. |
 
 ### Status
 
 | | Action | What the key does |
 |---|---|---|
-| <img src="plugin/com.inzonedeck.hub.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press the key to fetch the current level. Shows the last known level when the headset is off. |
+| <img src="plugin/com.skyloftsoftworks.inzone-controller.sdPlugin/images/keys/battery.svg" width="56" alt=""> | **Battery** | Shows the battery level of the left earbud, right earbud, charging case or headset. Press the key to fetch the current level. Shows the last known level when the headset is off. |
 
 ### Text on the keys
 
@@ -216,7 +216,7 @@ The plugin is a C# program for .NET Framework 4.8 with an HTML settings panel.
 Building needs the .NET SDK, Python with Pillow, Google Chrome and the npm package `@elgato/cli`.
 
 ```sh
-./build.sh                                   # creates dist/com.inzonedeck.hub.streamDeckPlugin
+./build.sh                                   # creates dist/com.skyloftsoftworks.inzone-controller.streamDeckPlugin
 dotnet test tests                            # unit tests
 dotnet build src -p:Simulator=true           # simulator build, for the next command
 NODE_PATH=<node_modules> node sim/run.mjs    # end-to-end test; needs mono and the npm package ws

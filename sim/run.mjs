@@ -54,7 +54,7 @@ async function check(name, test, timeout = 6000) {
   console.log(`FAIL ${name}: ${JSON.stringify(value)}`);
 }
 const shows = (key, text, timeout) => check(`${key} shows "${text}"`, () => texts(key) === text || texts(key), timeout);
-const event = (event, key, extra = {}) => send({ event, action: `com.inzonedeck.hub.${key.split(":")[0]}`, context: key, device: "d", payload: { settings: settings[key] ?? {}, controller: "Keypad", ...extra } });
+const event = (event, key, extra = {}) => send({ event, action: `com.skyloftsoftworks.inzone-controller.${key.split(":")[0]}`, context: key, device: "d", payload: { settings: settings[key] ?? {}, controller: "Keypad", ...extra } });
 const add = (key, s) => { settings[key] = { device: "buds", ...s }; event("willAppear", key); };
 const press = async (key, hold = 30) => { event("keyDown", key); await sleep(hold); event("keyUp", key); };
 const picture = (name) => { if (pictures) { fs.mkdirSync(pictures, { recursive: true }); fs.writeFileSync(path.join(pictures, `${name}.json`), JSON.stringify(images)); } };
@@ -166,7 +166,7 @@ try {
   await check("and is remembered", () => settings["battery:left"].titleAt === "top");
 
   // The settings panel.
-  send({ event: "propertyInspectorDidAppear", action: "com.inzonedeck.hub.profile", context: "profile:cycle", device: "d" });
+  send({ event: "propertyInspectorDidAppear", action: "com.skyloftsoftworks.inzone-controller.profile", context: "profile:cycle", device: "d" });
   await check("the panel hears about headsets and profiles", () => panel?.preferred === "buds" && panel.profiles.length === 2 && panel.devices.length === 8 || panel);
   if (pictures) fs.writeFileSync(path.join(pictures, "panel.json"), JSON.stringify(panel));
 

@@ -2,7 +2,7 @@
 """Writes the plugin's manifest.json from the list of actions, which all share one shape."""
 import json, pathlib
 
-ID = "com.inzonedeck.hub"
+ID = "com.skyloftsoftworks.inzone-controller"
 ACTIONS = [
     ("profile", "Sound Profile", "Select one of your INZONE Hub Sound Profiles, or step through them."),
     ("equalizer", "Equalizer", "Select an equalizer preset, or step through them."),
@@ -25,10 +25,10 @@ manifest = {
     "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
     "UUID": ID,
     "Name": "INZONE Controller",
-    "Version": "0.3.5.0",
-    "Author": "Mickey",
+    "Version": "0.3.6.0",
+    "Author": "Skyloft Softworks",
     "Description": "Control Sony INZONE headphones and see their settings and battery. Unofficial, not made or endorsed by Sony.",
-    "Category": "INZONE Controller",
+    "Category": "INZONE Controller (Skyloft Softworks)",
     "CategoryIcon": "images/category",
     "Icon": "images/plugin",
     "CodePath": "inzone-deck.exe",

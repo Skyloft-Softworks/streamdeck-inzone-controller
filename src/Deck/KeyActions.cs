@@ -47,7 +47,7 @@ namespace InzoneDeck.Deck
 
     public static class KeyActions
     {
-        const string Prefix = "com.inzonedeck.hub.";
+        const string Prefix = "com.skyloftsoftworks.inzone-controller.";
 
         static readonly Dictionary<string, KeyAction> All = new Dictionary<string, KeyAction>
         {

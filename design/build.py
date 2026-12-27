@@ -15,7 +15,7 @@ import math, pathlib, shutil, subprocess, sys, tempfile
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLUGIN = ROOT / "plugin" / "com.inzonedeck.hub.sdPlugin" / "images"
+PLUGIN = ROOT / "plugin" / "com.skyloftsoftworks.inzone-controller.sdPlugin" / "images"
 WHITE, BLUE, GREY = "#F4F5F7", "#7AA2FF", "#80838D"
 
 def line(d, slot="main", w=4):
