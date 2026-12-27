@@ -4,7 +4,7 @@ You need your INZONE Buds, the USB transceiver and Stream Deck. It takes about t
 
 ## 1. Install
 
-1. Double-click `com.inzonedeck.hub.streamDeckPlugin`. Stream Deck asks to install it.
+1. Double-click `com.skyloftsoftworks.inzone-controller.streamDeckPlugin`. Stream Deck asks to install it.
 2. In the action list on the right, open **INZONE Controller**. There are 15 actions.
 3. Plug in the transceiver, take the Buds out of the case and put them in USB transceiver mode.
 4. Drag an action onto a key. The settings below the keys show the headset, what the key does and a status line. The status should have a green dot and say "Connected over USB".
