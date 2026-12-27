@@ -1,6 +1,6 @@
-# INZONE Hub Controller Plugin for Stream Deck
+# INZONE Controller for Stream Deck
 
-A Stream Deck plugin for Sony INZONE headphones. It puts the settings of INZONE Hub on Stream Deck keys
+A Stream Deck plugin for Sony INZONE headphones. It puts the settings of the INZONE Hub desktop application on your Stream Deck keys
 and shows their current values.
 
 > [!IMPORTANT]
