@@ -128,6 +128,13 @@ ACTIONS = {
     "calls": "calls-on", "battery": "battery",
 }
 
+def silhouette():
+    """The plugin icon in one color for the action list: two earbuds in a key whose edge is cut by a slash."""
+    edge = "M23.5 3H46A15 15 0 0 1 61 18V46A15 15 0 0 1 46 61H18A15 15 0 0 1 3 46V31.5L7.6 25.1V46A10.4 10.4 0 0 0 18 56.4H46A10.4 10.4 0 0 0 56.4 46V18A10.4 10.4 0 0 0 46 7.6H20.2Z"
+    rest = "M18.5 3L14.8 8.1A10.4 10.4 0 0 0 7.7 18L3 24.5V18A15 15 0 0 1 18 3Z"
+    left = dot(20.5, 25.5, 7.2) + bar(13.3, 23, 7, 24, 3.5) + '<ellipse cx="27" cy="25" rx="2.8" ry="4.6" fill="{main}"/>'
+    return fill(edge) + fill(rest).replace("/>", ' fill-opacity="0.45"/>') + left + f'<g transform="translate(64 0) scale(-1 1)">{left}</g>'
+
 def paint(body, main, accent): return body.replace("{main}", main).replace("{accent}", accent)
 def small(body, size=20):
     # A cut-out painted black would show as a blot on the list's own background.
@@ -167,7 +174,7 @@ def main():
     for action, glyph in ACTIONS.items():
         write(PLUGIN / "actions" / f"{action}.svg", small(GLYPHS[glyph]))
         write(PLUGIN / "keys" / f"{action}.svg", key(GLYPHS[glyph], 144))
-    write(PLUGIN / "category.svg", small(GLYPHS["noise-cancelling"], 28))
+    write(PLUGIN / "category.svg", small(silhouette(), 28))
     pngs([(logo(256, .21), PLUGIN / "plugin.png")], 256)
     pngs([(logo(512, .21), PLUGIN / "plugin@2x.png")], 512)
     if len(sys.argv) > 1:
