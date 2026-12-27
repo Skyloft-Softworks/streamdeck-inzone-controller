@@ -6,7 +6,7 @@
     <Prefer32Bit>false</Prefer32Bit>
     <AssemblyName>inzone-deck</AssemblyName>
     <RootNamespace>InzoneDeck</RootNamespace>
-    <Version>0.3.4</Version>
+    <Version>0.3.5</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

@@ -33,7 +33,7 @@ and shows their current values.
 
 | | Tested version | Minimum version |
 |---|---|---|
-| Stream Deck | 8.0.0 | 6.6 |
+| Stream Deck | 8.0.0 | 7.1 |
 | INZONE Hub | 1.0.21.0 | Not known |
 | Windows | 11 | 11 |
 
