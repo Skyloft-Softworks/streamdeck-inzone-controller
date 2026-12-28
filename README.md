@@ -13,7 +13,7 @@ A Stream Deck plugin for controlling Sony INZONE headphones.
 ## Installation
 
 1. Install [INZONE Hub](https://www.sony.net/inzonehub-support) and open it once with your headset connected before using the plugin.
-2. Download the plugin from the [latest release](https://github.com/Skyloft-Softworks/streamdeck-inzone-controller/releases/latest)
+2. Download the plugin from the [latest release](https://github.com/SkyLoftSoftworks/streamdeck-inzone-controller/releases/latest)
    and double-click it.
 3. Drag an action onto a key, then choose your headset and what the key does.
 
